@@ -32,7 +32,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/talk", Label: "Talk", Icon: "chat", Min: "viewer"}, {Href: "/app/promises", Label: "Promises", Icon: "check", Min: "viewer"}, {Href: "/app/people", Label: "People", Icon: "users", Min: "viewer"}, {Href: "/app/papers", Label: "Papers", Icon: "file", Min: "viewer"}, {Href: "/app/reminders", Label: "Reminders", Icon: "bell", Min: "viewer"}, {Href: "/app/connections", Label: "Connections", Icon: "plug", Min: "viewer"}, {Href: "/app/places", Label: "Places", Icon: "globe", Min: "viewer"}, {Href: "/app/guides", Label: "Meeting guides", Icon: "book", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"requests": "requests"},
+	Metrics: map[string]string{"requests": "requests"},
+	Post: platform.Post{Title: "Write down what you promised", Summary: "Small promises do the most damage.",
+		Body: "Nobody forgets the big contract. What gets lost is the sentence at the end of a meeting: “I will send you that this evening.”\n\nMake a list with two sides, what you owe and what others owe you. Give every line a name and a day. Look at it before the next meeting with the same person. It is remarkable how much calmer a talk begins when the first sentence is “here is what I promised”.\n\nEquerry keeps both sides and shows them in the brief before a meeting. Whether a sentence was a promise is still for you to say."},
 	About:     []string{"An equerry rides ahead, knows who is waiting and remembers what was agreed.", "We think an assistant should first get the simple things right: the correct time zone, the name of the person at the door and the promise from last week. And it should ask before it speaks for you."},
 	DocsIntro: "Read your day, add promises and notes, and ask questions from your own scripts. A key works for the person who made it.",
 }
