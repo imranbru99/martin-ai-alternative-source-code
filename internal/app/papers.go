@@ -327,7 +327,7 @@ func (s *service) draft(x context.Context, u *self, p Row, hint string) (int64, 
 			if t, err := time.Parse("2006-01-02", x.S("due")); err == nil {
 				when = " by " + t.Format("Monday, 2 January")
 			}
-			t := strings.ToLower(x.S("text")[:1]) + x.S("text")[1:]
+			t := lowerFirst(x.S("text"))
 			if x.B("mine") {
 				b.WriteString("\nI will " + t + when + ".")
 			} else {
@@ -494,4 +494,13 @@ func body(c *ctx) (map[string]any, error) {
 		return m, nil
 	}
 	return m, json.NewDecoder(c.R.Body).Decode(&m)
+}
+
+// lowerFirst changes the first letter, also when it has an accent.
+func lowerFirst(s string) string {
+	r := []rune(s)
+	if len(r) == 0 {
+		return s
+	}
+	return strings.ToLower(string(r[:1])) + string(r[1:])
 }

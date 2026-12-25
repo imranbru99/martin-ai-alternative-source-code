@@ -484,7 +484,7 @@ func (s *service) promised(u *self, words, who string, mine bool) (answer, bool,
 	}
 	if mine { // "Ada to send the plan", "Ada that I will send the plan", "Ada the plan"
 		for _, sep := range []string{" that i will ", " that i'll ", " i will ", " i'll ", " to "} {
-			if i := strings.Index(strings.ToLower(rest), sep); i > 0 && i < 60 {
+			if i := foldIndex(rest, sep); i > 0 && i < 60 {
 				who, rest = rest[:i], rest[i+len(sep):]
 				break
 			}
@@ -783,4 +783,18 @@ func (s *service) tools(u *self) []agent.Tool {
 func (s *service) papers(u *self, q string, limit int) ([]Row, error) {
 	q = "%" + strings.NewReplacer(`\`, `\\`, "%", `\%`, "_", `\_`).Replace(strings.TrimSpace(q)) + "%"
 	return s.a.DB.All(`SELECT a.*,x.name AS person,(SELECT COUNT(*) FROM promises p WHERE p.paper_id=a.id AND p.status='found') AS found FROM papers a LEFT JOIN people x ON x.id=a.person_id WHERE a.user_id=? AND a.workspace_id=? AND (a.title LIKE ? ESCAPE '\' OR a.text LIKE ? ESCAPE '\' OR x.name LIKE ? ESCAPE '\') ORDER BY a.id DESC LIMIT ?`, u.uid, u.ws, q, q, q, limit)
+}
+
+// foldIndex finds sub in s without regard to case and returns a position in s itself.
+// Lower-casing s first would move positions, because some letters change their length.
+func foldIndex(s, sub string) int {
+	for i := range s {
+		if len(s)-i < len(sub) {
+			break
+		}
+		if strings.EqualFold(s[i:i+len(sub)], sub) {
+			return i
+		}
+	}
+	return -1
 }
