@@ -147,7 +147,7 @@ func (s *service) readCalendar(u *self, c Row, raw, etag string) error {
 		return err
 	}
 	defer func() { _ = tx.Rollback() }()
-	gen := time.Now().UnixNano()
+	gen := time.Now().UnixMicro()
 	put, err := tx.Prepare("INSERT INTO occasions(key,calendar_id,workspace_id,user_id,uid,start,stop,allday,free,title,place,about,url,people,gen) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(key) DO UPDATE SET start=excluded.start,stop=excluded.stop,allday=excluded.allday,free=excluded.free,title=excluded.title,place=excluded.place,about=excluded.about,url=excluded.url,people=excluded.people,gen=excluded.gen WHERE calendar_id=excluded.calendar_id")
 	if err != nil {
 		return err

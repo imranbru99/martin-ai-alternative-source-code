@@ -251,7 +251,7 @@ func (c *Ctx) Render(name string, data Row) error {
 	if data == nil {
 		data = Row{}
 	}
-	for _, k := range []string{"C", "Brand", "Path", "Year"} {
+	for _, k := range []string{"B", "C", "I", "S", "Brand", "Path", "Year"} { // methods of Row and keys set below
 		if _, taken := data[k]; taken {
 			return fmt.Errorf("page %q uses the reserved key %q", name, k)
 		}
